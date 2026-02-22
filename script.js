@@ -9,6 +9,7 @@ const operatorButtons = document.querySelectorAll(".operator");
 const equalButton = document.querySelector("#equal");
 const clearButton = document.querySelector("#clear");
 const decimalPointButton = document.querySelector("#decimal-point");
+const backspaceButton = document.querySelector("#backspace");
 
 digitButtons.forEach(digitButton => {
     digitButton.addEventListener("click", e => {
@@ -79,7 +80,21 @@ decimalPointButton.addEventListener("click", e => {
             screen.textContent = `${secondNber}`;
         } 
     }
-})
+});
+
+backspaceButton.addEventListener("click", e => {
+    e.preventDefault();
+    
+    if (!resultDisplayed) {
+        if (!operator) {
+            firstNber = firstNber.slice(0, -1);
+        } else {
+            secondNber = secondNber.slice(0, -1);
+        }
+
+        screen.textContent = screen.textContent.slice(0, -1);
+    }
+});
 
 function clearCalculator() {
     screen.textContent = "";
