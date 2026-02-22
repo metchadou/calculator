@@ -1,0 +1,106 @@
+let firstNber = "";
+let secondNber = "";
+let operator = "";
+let resultDisplayed = false;
+
+const screen = document.querySelector(".screen");
+const digitButtons = document.querySelectorAll(".digit");
+const operatorButtons = document.querySelectorAll(".operator");
+const equalButton = document.querySelector("#equal");
+const clearButton = document.querySelector("#clear");
+
+digitButtons.forEach(digitButton => {
+    digitButton.addEventListener("click", e => {
+        e.preventDefault();
+
+        if (resultDisplayed) clearCalculator();
+
+        if (!operator) {
+            firstNber += digitButton.textContent;
+            screen.textContent = `${firstNber}`;
+        } else {
+            secondNber += digitButton.textContent;
+            screen.textContent = `${secondNber}`;
+        } 
+
+    });
+});
+
+operatorButtons.forEach(operatorButton => {
+    operatorButton.addEventListener("click", e => {
+        e.preventDefault();
+
+        if (firstNber) {
+            if (secondNber) {
+                let result = operate(+firstNber, +secondNber, operator);
+                result = Math.round(result * 100000) / 100000;
+                screen.textContent = String(result);
+                firstNber = result;
+                secondNber = "";
+            };
+            operator = operatorButton.textContent;
+            resultDisplayed = false;
+        }
+    });
+});
+
+equalButton.addEventListener("click", e => {
+    e.preventDefault();
+
+    if (firstNber && secondNber && operator) {
+        let result = operate(+firstNber, +secondNber, operator);
+        result = Math.round(result * 100000) / 100000;
+        screen.textContent = String(result);
+        firstNber = String(result);
+        console.log(`New First number: ${firstNber}`);
+        secondNber = "";
+        operator = "";
+        resultDisplayed = true;
+    }
+    
+});
+
+clearButton.addEventListener("click", e => {
+    e.preventDefault();
+    clearCalculator();
+
+});
+
+function clearCalculator() {
+    screen.textContent = "";
+    firstNber = "";
+    secondNber = "";
+    operator = "";
+    resultDisplayed = false;
+}
+
+function operate(num1, num2, operator) {
+    switch (operator) {
+        case "+":
+            return add(num1, num2);
+        case "-":
+            return substract(num1, num2);
+        case "x":
+            return multiply(num1, num2);
+        case "/":
+            return divide(num1, num2);
+        default:
+            break;
+    }
+}
+
+function add(num1, num2) {
+    return num1 + num2;
+}
+
+function substract(num1, num2) {
+    return num1 - num2;
+}
+
+function multiply(num1, num2) {
+    return num1 * num2;
+}
+
+function divide(num1, num2) {
+    return num1 / num2;
+}
