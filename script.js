@@ -8,6 +8,7 @@ const digitButtons = document.querySelectorAll(".digit");
 const operatorButtons = document.querySelectorAll(".operator");
 const equalButton = document.querySelector("#equal");
 const clearButton = document.querySelector("#clear");
+const decimalPointButton = document.querySelector("#decimal-point");
 
 digitButtons.forEach(digitButton => {
     digitButton.addEventListener("click", e => {
@@ -65,6 +66,20 @@ clearButton.addEventListener("click", e => {
     clearCalculator();
 
 });
+
+decimalPointButton.addEventListener("click", e => {
+    e.preventDefault();
+
+    if (!screen.textContent.includes(".") && screen.textContent != "") {
+        if (!operator) {
+            firstNber += "."
+            screen.textContent = `${firstNber}`;
+        } else {
+            secondNber += ".";
+            screen.textContent = `${secondNber}`;
+        } 
+    }
+})
 
 function clearCalculator() {
     screen.textContent = "";
