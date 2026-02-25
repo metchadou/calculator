@@ -85,7 +85,7 @@ clearButton.addEventListener("click", e => {
 decimalPointButton.addEventListener("click", e => {
     e.preventDefault();
 
-    if (!screen.textContent.includes(".") && screen.textContent != "") {
+    if (!screen.textContent.includes(".") && screen.textContent != "" && screen.textContent != "Error") {
         if (!operator) {
             firstNber += "."
             screen.textContent = `${firstNber}`;
@@ -99,7 +99,7 @@ decimalPointButton.addEventListener("click", e => {
 backspaceButton.addEventListener("click", e => {
     e.preventDefault();
     
-    if (!resultDisplayed) {
+    if (!resultDisplayed && screen.textContent != "Error") {
         if (!operator) {
             firstNber = firstNber.slice(0, -1);
         } else {
