@@ -35,10 +35,18 @@ operatorButtons.forEach(operatorButton => {
         if (firstNber) {
             if (secondNber) {
                 let result = operate(+firstNber, +secondNber, operator);
+
+                if (result == "Error") {
+                    screen.textContent = String(result);
+                    resetVariables();
+                    return;
+                }
+
                 result = Math.round(result * 100000) / 100000;
-                screen.textContent = String(result);
                 firstNber = result;
                 secondNber = "";
+                screen.textContent = String(result);
+                
             };
             operator = operatorButton.textContent;
             resultDisplayed = false;
@@ -51,10 +59,16 @@ equalButton.addEventListener("click", e => {
 
     if (firstNber && secondNber && operator) {
         let result = operate(+firstNber, +secondNber, operator);
+
+        if (result == "Error") {
+            screen.textContent = String(result);
+            resetVariables();
+            return;
+        } 
+
         result = Math.round(result * 100000) / 100000;
         screen.textContent = String(result);
         firstNber = String(result);
-        console.log(`New First number: ${firstNber}`);
         secondNber = "";
         operator = "";
         resultDisplayed = true;
@@ -98,10 +112,14 @@ backspaceButton.addEventListener("click", e => {
 
 function clearCalculator() {
     screen.textContent = "";
+    resetVariables();
+}
+
+function resetVariables() {
     firstNber = "";
     secondNber = "";
     operator = "";
-    resultDisplayed = false;
+    resultDisplayed = false;    
 }
 
 function operate(num1, num2, operator) {
@@ -113,6 +131,7 @@ function operate(num1, num2, operator) {
         case "x":
             return multiply(num1, num2);
         case "/":
+            if (num2 == 0) return "Error";
             return divide(num1, num2);
         default:
             break;
